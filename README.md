@@ -45,4 +45,6 @@ El JAR se genera en `build/libs/`. La API de Spigot se usa solo para compilar y 
 
 ## Publicar una versión
 
-Al separar esta carpeta, crea en GitHub un repositorio llamado `phegazonpc-api` bajo `velezito-prog` y sube el contenido de esta carpeta. En la pestaña **Actions**, ejecuta **Publicar versión** e ingresa la versión sin prefijo `v`, por ejemplo `1.0.0`. El workflow compila el proyecto y, si todo pasa, crea y sube el tag `v1.0.0`; JitPack puede construir esa versión con la dependencia indicada arriba.
+Cada `push` ejecuta automáticamente el workflow **Compilar**, que valida el proyecto con `gradle clean build`. Al hacer `push` a la rama predeterminada, el mismo workflow también crea una GitHub pre-release con el JAR compilado y el tag automático `v0.0.0-build.<número-de-ejecución>`. Si se vuelve a ejecutar el mismo workflow, no duplica una release ya creada. En las demás ramas solo compila.
+
+Para publicar una versión estable con un número elegido, en la pestaña **Actions** ejecuta **Publicar versión** e ingresa la versión sin prefijo `v`, por ejemplo `1.0.0`. Ese workflow crea el tag `v1.0.0` y una GitHub Release adjuntando el JAR generado en `build/libs/`. JitPack también puede construir esas versiones con la dependencia indicada arriba.
